@@ -5,3 +5,4 @@ dist/
 *.blend2
 .vite/
 .claude/
+__pycache__/

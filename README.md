@@ -15,18 +15,20 @@ Jogo de **sinuca brasileira** em 3D, jogável no navegador, ambientado num botec
 
 ## Estrutura
 ```
-blender/scripts/   scripts que constroem o bar, a mesa e os objetos no Blender
+blender/scripts/   scripts que constroem o bar (boteco.py), a mesa (mesa.py) e os objetos (objetos.py)
+blender/texturas/  texturas CC0 do Poly Haven (ver CREDITOS.md) e texturas geradas
 blender/renders/   renders de prévia do cenário
 game/              código do jogo (Three.js)
 docs/              regras, referências de arte e decisões
 ```
 
 ## Status
-✅ Etapa 0 — fundação: greybox do boteco gerado no Blender e carregado no jogo.
+✅ Etapa 0 — fundação · ✅ Boteco v1 — cenário detalhado no Blender com texturas CC0 do Poly Haven.
 
 ▶️ **Jogar:** https://lucasbithencourt.github.io/sinuca-do-boteco/
 
-![Greybox do boteco renderizado no Blender](blender/renders/greybox.png)
+![Boteco renderizado no Blender](blender/renders/boteco_geral.png)
+![Vista de mira](blender/renders/boteco_mira.png)
 
 ## Rodar no computador
 ```bash
@@ -35,5 +37,5 @@ cd game && npm install && npm run dev
 
 ## Regerar a cena do Blender
 ```bash
-/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python blender/scripts/boteco_greybox.py
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python blender/scripts/boteco.py
 ```
