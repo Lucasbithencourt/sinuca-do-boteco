@@ -1,0 +1,22 @@
+# 🎱 Sinuca do Boteco
+
+Jogo de **sinuca brasileira** em 3D, jogável no navegador, ambientado num boteco brasileiro cheio de detalhes.
+
+- **Cenário e modelos:** Blender 5.2 (gerados por scripts Python em `blender/scripts/`)
+- **Jogo:** TypeScript + Three.js, com motor de física próprio para sinuca
+- **Regras:** sinuca brasileira — bola da vez, tacada de castigo, faltas de 7 pontos
+
+## Documentos
+- [Plano do projeto, etapa por etapa](PLANO.md)
+- [Regras da sinuca brasileira](docs/regras.md)
+
+## Estrutura
+```
+blender/scripts/   scripts que constroem o bar, a mesa e os objetos no Blender
+blender/renders/   renders de prévia do cenário
+game/              código do jogo (Three.js)
+docs/              regras, referências de arte e decisões
+```
+
+## Status
+🟡 Etapa 0 — fundação do projeto (em andamento)
