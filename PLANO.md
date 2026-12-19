@@ -42,6 +42,8 @@ Na sinuca o que importa é o comportamento da bola: **deslizar → rolar**, **ef
 ## 2. Decisões em aberto (precisamos combinar)
 
 1. ✅ **Modo de jogo: Sinuca brasileira** (decidido) — 7 bolas coloridas valendo de 1 a 7 pontos + bola branca, com "bola da vez", tacada de castigo e faltas de 7 pontos. Rascunho completo em [`docs/regras.md`](docs/regras.md), com alguns pontos ainda a confirmar.
+   - ➕ **Outras modalidades regionais**: Mata-Mata, Bola 8 de bar, Par ou Ímpar (regra carioca), Carioquinha 4×4, Bolinho e Bicolor, além de um **editor de "regra da casa"**. Ver [`docs/modalidades.md`](docs/modalidades.md).
+   - ❓ Falta você descrever a **posição das bolas da sinuquinha carioca** que você conhece.
 2. **Cor do pano**: verde clássico ou vermelho/azul de "mesa de ficha"?
 3. **Adversário**: 2 jogadores no mesmo computador primeiro, IA depois?
 
@@ -84,6 +86,7 @@ Feito e testado **isolado**, numa visão de cima em 2D, antes do 3D.
 
 ### Etapa 4 — Regras e interface
 - Regras da **sinuca brasileira** ([`docs/regras.md`](docs/regras.md)): saída tocando a vermelha, bola da vez, tacada de continuação, tacada de castigo anunciada, bolas que voltam à marca, faltas de 7 pontos, branca na mão na meia-lua, fim antecipado por diferença de pontos.
+- Motor de regras **modular**: cada modalidade ([`docs/modalidades.md`](docs/modalidades.md)) é um conjunto de opções, então dá para adicionar regras regionais sem reescrever o jogo.
 - Placar estilo **lousa de giz** e textos em português.
 - Menus: jogar, regras, opções.
 - ✅ **Pronto quando:** dá para jogar uma partida completa entre 2 pessoas sem bugs de regra.
