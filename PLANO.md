@@ -57,6 +57,7 @@ Na sinuca o que importa é o comportamento da bola: **deslizar → rolar**, **ef
 - ✅ **Pronto quando:** abrir o link e ver uma cena 3D vazia rodando.
 
 ### Etapa 1 — Referência visual do boteco (bíblia de arte)
+> 📘 Referências e plano de refinamento: [`docs/arte.md`](docs/arte.md)
 Antes de modelar qualquer coisa, montar o documento de arte `docs/arte.md` com:
 - **Paleta**: verde-garrafa, amarelo-mostarda, vermelho-cadeira-de-plástico, madeira escura, luz quente de lâmpada incandescente contra luz fria de fluorescente.
 - **Materiais**: azulejo meia-parede, ladrilho hidráulico no chão, fórmica do balcão, madeira envernizada da mesa, metal oxidado da porta de aço.
@@ -64,6 +65,7 @@ Antes de modelar qualquer coisa, montar o documento de arte `docs/arte.md` com:
 - ✅ **Pronto quando:** tivermos paleta, lista de objetos priorizada e planta baixa do bar.
 
 ### Etapa 2 — Motor de física (o coração do jogo)
+> 📘 Plano detalhado: [`docs/fisica.md`](docs/fisica.md)
 Feito e testado **isolado**, numa visão de cima em 2D, antes do 3D.
 - Passo de tempo fixo (120 Hz) com sub-passos → sem bola atravessando outra.
 - Estados da bola: **deslizando**, **rolando**, **girando parada**, **parada**.

@@ -10,6 +10,8 @@ Jogo de **sinuca brasileira** em 3D, jogável no navegador, ambientado num botec
 - [Plano do projeto, etapa por etapa](PLANO.md)
 - [Regras da sinuca brasileira](docs/regras.md)
 - [Modalidades regionais e regra da casa](docs/modalidades.md)
+- [Plano da física e da mecânica](docs/fisica.md)
+- [Arte do boteco e plano de refinamento](docs/arte.md)
 
 ## Estrutura
 ```
