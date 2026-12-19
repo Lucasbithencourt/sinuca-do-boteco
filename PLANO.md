@@ -51,7 +51,7 @@ Na sinuca o que importa é o comportamento da bola: **deslizar → rolar**, **ef
 
 ## 3. Etapas
 
-### Etapa 0 — Fundação do projeto
+### Etapa 0 — Fundação do projeto ✅ (concluída em 19/12/2026)
 - Repositório no GitHub, estrutura de pastas, Vite + TypeScript + Three.js.
 - Deploy automático no GitHub Pages (cada atualização vira link jogável).
 - ✅ **Pronto quando:** abrir o link e ver uma cena 3D vazia rodando.

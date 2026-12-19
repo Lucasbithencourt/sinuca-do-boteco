@@ -20,4 +20,18 @@ docs/              regras, referências de arte e decisões
 ```
 
 ## Status
-🟡 Etapa 0 — fundação do projeto (em andamento)
+✅ Etapa 0 — fundação: greybox do boteco gerado no Blender e carregado no jogo.
+
+▶️ **Jogar:** https://lucasbithencourt.github.io/sinuca-do-boteco/
+
+![Greybox do boteco renderizado no Blender](blender/renders/greybox.png)
+
+## Rodar no computador
+```bash
+cd game && npm install && npm run dev
+```
+
+## Regerar a cena do Blender
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python blender/scripts/boteco_greybox.py
+```

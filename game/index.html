@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sinuca do Boteco</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0b0b0d; overflow: hidden; }
+      canvas { display: block; }
+      #hud {
+        position: fixed; left: 16px; top: 14px; color: #f3e6c4;
+        font: 600 15px/1.35 Georgia, serif; text-shadow: 0 1px 3px #000;
+        pointer-events: none;
+      }
+      #hud small { font-weight: 400; opacity: .75; }
+      #carregando {
+        position: fixed; inset: 0; display: grid; place-items: center;
+        color: #f3e6c4; font: 18px Georgia, serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="carregando">Abrindo o boteco…</div>
+    <div id="hud">Sinuca do Boteco <small>· etapa 0 · arraste para girar, role para aproximar</small></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
