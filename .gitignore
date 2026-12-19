@@ -6,3 +6,7 @@ dist/
 .vite/
 .claude/
 __pycache__/
+blender/modelos_originais/
+blender/renders/_tmp_*
+# gerados pelos scripts a partir de modelos_originais (o do sapo passa de 100 MB)
+blender/personagem_*.blend

@@ -15,7 +15,8 @@ Jogo de **sinuca brasileira** em 3D, jogável no navegador, ambientado num botec
 
 ## Estrutura
 ```
-blender/scripts/   scripts que constroem o bar (boteco.py), a mesa (mesa.py) e os objetos (objetos.py)
+blender/scripts/   scripts que constroem o bar (boteco.py), a mesa (mesa.py) e os objetos (objetos.py);
+                   personagens.py (sapo e pinguim: esqueleto, animações e acessórios) e mesa_tradicional.py
 blender/texturas/  texturas CC0 do Poly Haven (ver CREDITOS.md) e texturas geradas
 blender/renders/   renders de prévia do cenário
 game/              código do jogo (Three.js)
@@ -24,6 +25,9 @@ docs/              regras, referências de arte e decisões
 
 ## Status
 ✅ Etapa 0 — fundação · ✅ Boteco v1 — cenário detalhado no Blender com texturas CC0 do Poly Haven.
+✅ Personagens — sapo e pinguim animados (parado, mirando, tacada, comemorando, lamentando, andando),
+com cores, chapéu, boné, óculos, bigode, palito, corrente e chinelo trocáveis no botão **Personalizar**.
+✅ Mesa personalizável — modelo do boteco ou tradicional, cor do pano, madeira e redes, e uma imagem PNG no pano.
 
 ▶️ **Jogar:** https://lucasbithencourt.github.io/sinuca-do-boteco/
 
@@ -39,3 +43,11 @@ cd game && npm install && npm run dev
 ```bash
 /Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python blender/scripts/boteco.py
 ```
+Personagens e mesa tradicional (precisam dos modelos originais do Sketchfab em `blender/modelos_originais/`):
+```bash
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python blender/scripts/personagens.py -- sapo pinguim
+/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python blender/scripts/mesa_tradicional.py
+```
+
+## Créditos
+Sapo de Huanart, pinguim de cvbtruong e mesa tradicional de fizyman (Sketchfab, CC-BY 4.0) — ver [CREDITOS.md](CREDITOS.md).

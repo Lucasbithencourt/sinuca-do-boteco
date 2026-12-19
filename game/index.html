@@ -17,11 +17,53 @@
         position: fixed; inset: 0; display: grid; place-items: center;
         color: #f3e6c4; font: 18px Georgia, serif;
       }
+      #controles {
+        position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+        display: flex; gap: 10px; align-items: center;
+        background: rgba(20, 14, 10, .82); padding: 8px 12px; border-radius: 10px;
+        border: 1px solid #6b4a2b; color: #f3e6c4; font: 600 14px Georgia, serif;
+      }
+      #controles[hidden] { display: none; }
+      #controles button, .painel button, .abrir-painel {
+        font: 600 13px Georgia, serif; color: #2a1a0e; background: #f3e6c4;
+        border: 1px solid #b08a5a; border-radius: 7px; padding: 6px 10px; cursor: pointer;
+      }
+      #controles button:hover, .painel button:hover, .abrir-painel:hover { background: #fff6dc; }
+      .abrir-painel { position: fixed; right: 16px; top: 12px; z-index: 3; }
+      .painel {
+        position: fixed; right: 0; top: 0; bottom: 0; width: 340px; max-width: 92vw; z-index: 2;
+        background: rgba(24, 17, 12, .94); border-left: 2px solid #6b4a2b; color: #f3e6c4;
+        font: 14px/1.4 Georgia, serif; padding: 56px 16px 24px; overflow-y: auto; box-sizing: border-box;
+        transform: translateX(105%); transition: transform .25s ease;
+      }
+      .painel.aberto { transform: none; }
+      .abas { display: flex; gap: 6px; margin-bottom: 12px; }
+      .abas button { flex: 1; }
+      .painel button.ativa { background: #e0a43a; border-color: #ffd27a; }
+      .campo { margin: 12px 0; display: grid; gap: 6px; }
+      .campo > label { font-weight: 700; color: #ffd9a0; }
+      .campo input[type=text] { font: 14px Georgia, serif; padding: 6px 8px; border-radius: 6px; border: 1px solid #b08a5a; }
+      .campo input[type=range] { width: 100%; }
+      .opcoes, .amostras { display: flex; flex-wrap: wrap; gap: 6px; }
+      .painel button.amostra { width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 2px solid #2a1a0e; }
+      .painel button.amostra.ativa { outline: 3px solid #ffd27a; outline-offset: 1px; }
+      .amostras input[type=color] { width: 30px; height: 28px; padding: 0; border: none; background: none; cursor: pointer; }
+      .painel button.perigo { background: #e8b4a8; }
+      .aviso { color: #ffb4a2; }
+      .painel small { opacity: .85; }
+      #creditos { position: fixed; left: 12px; bottom: 8px; color: #f3e6c4; opacity: .55; font: 11px Georgia, serif; }
+      #creditos a { color: inherit; }
     </style>
   </head>
   <body>
     <div id="carregando">Abrindo o boteco…</div>
     <div id="hud">Sinuca do Boteco <small>· arraste para girar · role para aproximar · botão direito para mover</small></div>
+    <div id="controles" hidden>
+      <span id="vez"></span>
+      <button id="tacar" type="button">Tacar</button>
+      <button id="passar" type="button">Passar a vez</button>
+    </div>
+    <div id="creditos">Modelos CC-BY 4.0: sapo de Huanart, pinguim de cvbtruong, mesa de fizyman (Sketchfab) · texturas CC0 Poly Haven</div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

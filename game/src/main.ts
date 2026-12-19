@@ -3,6 +3,10 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import type { GLTF } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { Personagem, type TipoPersonagem, type Visual } from "./personagens";
+import { Mesas } from "./mesa";
+import { carregarConfig, criarPainel } from "./ui";
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -100,7 +104,9 @@ loader.load(
     });
     posicionarLuzes(boteco);
     scene.add(boteco);
-    aviso?.remove();
+    iniciarJogo(boteco).then(() => aviso?.remove()).catch((e) => {
+      if (aviso) aviso.textContent = "Erro ao abrir os jogadores: " + String(e);
+    });
   },
   (ev) => {
     if (aviso && ev.total) aviso.textContent = `Abrindo o boteco… ${Math.round((ev.loaded / ev.total) * 100)}%`;
@@ -110,6 +116,105 @@ loader.load(
   },
 );
 
+// --- Jogadores, mesa e personalização ---------------------------------------
+const relogio = new THREE.Clock();
+const jogadores: Personagem[] = [];
+const modelos = new Map<TipoPersonagem, Promise<GLTF>>();
+let vez = 0;
+let ocupado = false;
+let lugar: { bola: THREE.Vector3; dir: THREE.Vector3; raio: number; espera: THREE.Vector3; centro: THREE.Vector3 };
+
+function modelo(tipo: TipoPersonagem) {
+  if (!modelos.has(tipo)) modelos.set(tipo, loader.loadAsync(`${BASE}models/personagens/${tipo}.glb`));
+  return modelos.get(tipo)!;
+}
+
+function posicionar() {
+  jogadores.forEach((p, i) => {
+    if (i === vez) {
+      p.mirar(lugar.bola, lugar.dir, lugar.raio);
+      p.tocar("Mirando");
+    } else {
+      p.esperar(lugar.espera, lugar.centro);
+      p.tocar("Parado");
+    }
+  });
+  const nome = jogadores[vez]?.visual.nome ?? "";
+  const placar = document.getElementById("vez");
+  if (placar) placar.textContent = `Vez de ${nome}`;
+}
+
+async function criarJogador(i: number, v: Visual) {
+  const g = await modelo(v.tipo);
+  const novo = new Personagem(g, v);
+  if (jogadores[i]) scene.remove(jogadores[i].raiz);
+  jogadores[i] = novo;
+  scene.add(novo.raiz);
+}
+
+async function iniciarJogo(boteco: THREE.Object3D) {
+  const config = carregarConfig();
+  const branca = boteco.getObjectByName("Bola_branca")!;
+  const caixa = new THREE.Box3().setFromObject(branca);
+  const bola = caixa.getCenter(new THREE.Vector3());
+  const raio = (caixa.max.y - caixa.min.y) / 2;
+  const mesas = new Mesas(scene, boteco, loader, BASE, raio, bola.y);
+  const centro = mesas.centro.clone();
+  const dir = new THREE.Vector3(Math.sign(centro.x - bola.x) || 1, 0, 0);
+  lugar = { bola, dir, raio, centro, espera: new THREE.Vector3(centro.x + 0.7, 0, centro.z - 1.3) };
+  await Promise.all(config.jogadores.map((v, i) => criarJogador(i, v)));
+  await mesas.aplicar(config.mesa);
+  posicionar();
+
+  criarPainel(config, {
+    jogador: async (i, v, trocouBicho) => {
+      if (trocouBicho) {
+        await criarJogador(i, v);
+        posicionar();
+      } else {
+        jogadores[i].aplicar(v);
+        if (i === vez) posicionar();
+      }
+    },
+    mesa: (v) => void mesas.aplicar(v),
+    animar: async (i, nome) => {
+      const p = jogadores[i];
+      if (nome === "Mirando" || nome === "Tacada") {
+        if (i !== vez) { vez = i; posicionar(); }
+        if (nome === "Tacada") await p.tocar("Tacada", true);
+        p.tocar("Mirando");
+        return;
+      }
+      if (i === vez && nome !== "Comemorando" && nome !== "Lamentando") {
+        p.tocar(nome);
+        return;
+      }
+      if (nome === "Comemorando" || nome === "Lamentando") {
+        await p.tocar(nome, true);
+        p.tocar(i === vez ? "Mirando" : "Parado");
+        return;
+      }
+      p.tocar(nome);
+    },
+  });
+
+  document.getElementById("tacar")!.onclick = async () => {
+    if (ocupado) return;
+    ocupado = true;
+    const p = jogadores[vez];
+    await p.tocar("Tacada", true);
+    await p.tocar(Math.random() < 0.5 ? "Comemorando" : "Lamentando", true);
+    p.tocar("Mirando");
+    ocupado = false;
+  };
+  document.getElementById("passar")!.onclick = () => {
+    if (ocupado) return;
+    vez = 1 - vez;
+    posicionar();
+  };
+  document.getElementById("controles")!.hidden = false;
+}
+
 window.addEventListener("resize", () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
@@ -117,6 +222,11 @@ window.addEventListener("resize", () => {
 });
 
 renderer.setAnimationLoop(() => {
+  const dt = Math.min(relogio.getDelta(), 0.1);
+  for (const p of jogadores) p?.mixer.update(dt);
   controls.update();
   renderer.render(scene, camera);
 });
+
+// Só no modo de desenvolvimento: acesso pelo console para testes
+if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).jogo = { camera, controls, scene, jogadores };
